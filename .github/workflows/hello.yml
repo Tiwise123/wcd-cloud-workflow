@@ -1,0 +1,16 @@
+name: Hello
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  print-app-name:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print app name
+        env:
+          APP_NAME: \${{ vars.APP_NAME }}
+        run: printf 'APP_NAME=%s\\n' "$APP_NAME"
