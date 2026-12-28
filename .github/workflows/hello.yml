@@ -10,4 +10,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Print target app
-        run: echo "Target app: ${{ vars.APP_NAME }}"
+        run: run: echo "Target app: ${{ vars.APP_NAME || 'not-configured' }}"
